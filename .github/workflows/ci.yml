@@ -13,6 +13,16 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
-        
+
       - name: Run tests
         run: node practicecodes/Code1.test.js
+      
+      - name: Check secret is available
+        env:
+          UAT: ${{ secrets.USERNAME }}
+        run: |
+          if [ -z "$TUSERNAME" ]; then
+            echo "Secret missing"
+            exit 1
+          fi
+          echo "Secret is present"
