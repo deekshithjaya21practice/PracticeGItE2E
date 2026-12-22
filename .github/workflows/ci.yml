@@ -20,4 +20,4 @@ jobs:
           node-version: 20
 
       - name: Run tests
-        run: node frequency.test.js
+        run: node Code1.test.js
