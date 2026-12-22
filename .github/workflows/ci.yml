@@ -21,7 +21,7 @@ jobs:
         env:
           UAT: ${{ secrets.USERNAME }}
         run: |
-          if [ -z "$UAT" ]; then
+          if [ -z "$USERNAME" ]; then
             echo "Secret missing"
             exit 1
           fi
