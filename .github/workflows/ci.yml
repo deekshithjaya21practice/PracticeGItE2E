@@ -8,10 +8,19 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
 
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
 
       - name: Run tests
         run: node practicecodes/Code1.test.js
@@ -28,11 +37,11 @@ jobs:
 
       - name: Create test report
         if: always()
-        run: echo "Tests completed" > test-report.txt
+        run: echo "Tests completed on Node ${{ matrix.node-version }}" > test-report.txt
 
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report
+          name: test-report-node-${{ matrix.node-version }}
           path: test-report.txt
