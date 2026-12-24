@@ -3,26 +3,36 @@ name: CI
 on:
   push:
   pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out code
         uses: actions/checkout@v4
 
       - name: Run tests
         run: node practicecodes/Code1.test.js
-      
+
       - name: Check secret is available
         env:
-          UAT: ${{ secrets.USERNAME }}
+          USERNAME: ${{ secrets.USERNAME }}
         run: |
           if [ -z "$USERNAME" ]; then
             echo "Secret missing"
             exit 1
           fi
-          echo "Secret is present"
+          echo "Secret is available"
+
+      - name: Create test report
+        if: always()
+        run: echo "Tests completed" > test-report.txt
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-report.txt
